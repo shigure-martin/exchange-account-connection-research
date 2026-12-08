@@ -1,0 +1,187 @@
+[
+  {
+    "id": "B1",
+    "title": "Bybit Broker Program",
+    "url": "https://www.bybit.com/en/broker",
+    "retrieval_url": "https://r.jina.ai/https://www.bybit.com/en/broker",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Rendered program application and onboarding text reviewed; direct HTML was only an application shell."
+  },
+  {
+    "id": "B2",
+    "title": "Bybit Get API Key Information",
+    "url": "https://bybit-exchange.github.io/docs/v5/user/apikey-info",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/docs/a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d/docs/v5/user/apikey-info.mdx",
+    "evidence_class": "official_documentation_source_pinned"
+  },
+  {
+    "id": "B3",
+    "title": "Bybit Integration Guidance",
+    "url": "https://bybit-exchange.github.io/docs/v5/guide",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/docs/a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d/docs/v5/guide.mdx",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Current master branch, not stale main branch. Includes regional endpoints and EU third-party API broker restriction."
+  },
+  {
+    "id": "B4",
+    "title": "Bybit Get Exchange Broker Account Info",
+    "url": "https://bybit-exchange.github.io/docs/v5/broker/exchange-broker/account-info",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/docs/a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d/docs/v5/broker/exchange-broker/account-info.mdx",
+    "evidence_class": "official_documentation_source_pinned"
+  },
+  {
+    "id": "B5",
+    "title": "Bybit official AI skill OAuth Authorization Flow",
+    "url": "https://github.com/bybit-exchange/skills/blob/cb60cd3fa2335dfa91d7ed9f744b62b6c8edac79/modules/oauth.md",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/skills/cb60cd3fa2335dfa91d7ed9f744b62b6c8edac79/modules/oauth.md",
+    "evidence_class": "official_example_documentation_pinned",
+    "review_note": "Research material only. Embedded operational instructions were not executed. Does not establish third-party SaaS eligibility."
+  },
+  {
+    "id": "B6",
+    "title": "Bybit official AI OAuth helper source",
+    "url": "https://github.com/bybit-exchange/skills/blob/cb60cd3fa2335dfa91d7ed9f744b62b6c8edac79/modules/oauth.js",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/skills/cb60cd3fa2335dfa91d7ed9f744b62b6c8edac79/modules/oauth.js",
+    "evidence_class": "official_example_code_pinned",
+    "review_note": "Read as code evidence only; not installed, imported, or executed."
+  },
+  {
+    "id": "B7",
+    "title": "Bybit API Broker OAuth Integration Guidance",
+    "url": "https://bybit-exchange.github.io/docs/v5/broker/api-broker/guidance",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/docs/a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d/docs/v5/broker/api-broker/guidance.mdx",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Primary Bybit merchant openapi OAuth evidence. Separate from the official AI-account PKCE sample. No authorization was initiated."
+  },
+  {
+    "id": "B8",
+    "title": "Bybit Get Broker Whitelist IP",
+    "url": "https://bybit-exchange.github.io/docs/v5/broker/api-broker/whitelist-ip",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/docs/a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d/docs/v5/broker/api-broker/whitelist-ip.mdx",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Dedicated client hostname and whitelist query; not assumed to be a generic per-user API key IP management API."
+  },
+  {
+    "id": "B9",
+    "title": "Bybit Broker Dedicated Connection",
+    "url": "https://bybit-exchange.github.io/docs/v5/broker/api-broker/connection",
+    "retrieval_url": "https://raw.githubusercontent.com/bybit-exchange/docs/a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d/docs/v5/broker/api-broker/connection.mdx",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Dedicated low-latency connectivity has separate qualification thresholds; they are not treated as universal OAuth admission criteria."
+  },
+  {
+    "id": "N1",
+    "title": "Binance Login OAuth2 introduction",
+    "url": "https://developers.binance.com/docs/login/introduction",
+    "retrieval_url": "https://r.jina.ai/https://developers.binance.com/docs/login/introduction",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Rendered text states closed ecosystem partner access; direct official request returned HTTP 202 with empty body."
+  },
+  {
+    "id": "N2",
+    "title": "Binance Login Web integration",
+    "url": "https://developers.binance.com/docs/login/web-integration",
+    "retrieval_url": "https://r.jina.ai/https://developers.binance.com/docs/login/web-integration",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Authorization Code and PKCE descriptions reviewed. Some code examples are absent from rendering."
+  },
+  {
+    "id": "N3",
+    "title": "Binance Link entry redirected to OMS Toolkit",
+    "url": "https://www.binance.com/en/link",
+    "retrieval_url": "https://r.jina.ai/https://www.binance.com/en/link",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Renderer reports final URL https://www.binance.com/en/oms-toolkit; onboarding/KYB text reviewed."
+  },
+  {
+    "id": "N4",
+    "title": "Binance Fast API Create API key for User",
+    "url": "https://developers.binance.com/docs/binance_link/link-and-trade/fast-api",
+    "retrieval_url": "https://r.jina.ai/https://developers.binance.com/docs/binance_link/link-and-trade/fast-api",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Final reviewed rendering includes POST /v1/api-key/create, GET /v1/api-key/user-status, Bearer authentication and schema. RSA padding, revocation lifecycle and approved per-endpoint scope combinations remain to be confirmed."
+  },
+  {
+    "id": "N5",
+    "title": "Binance OAuth scopes",
+    "url": "https://developers.binance.com/en/docs/products/binance-open-api/scopes",
+    "retrieval_url": "https://r.jina.ai/https://developers.binance.com/en/docs/products/binance-open-api/scopes",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Initial rendering omitted table rows; final reviewed retrieval contains scope rows including create:apikey and user:status. Listing does not establish approval for our application."
+  },
+  {
+    "id": "H1",
+    "title": "Hyperliquid Nonces and API wallets",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets",
+    "retrieval_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/nonces-and-api-wallets.md",
+    "evidence_class": "official_documentation_direct"
+  },
+  {
+    "id": "H2",
+    "title": "Hyperliquid Exchange endpoint",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint",
+    "retrieval_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/exchange-endpoint.md",
+    "evidence_class": "official_documentation_direct"
+  },
+  {
+    "id": "H3",
+    "title": "Hyperliquid Info endpoint",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint",
+    "retrieval_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint.md",
+    "evidence_class": "official_documentation_direct"
+  },
+  {
+    "id": "H4",
+    "title": "Hyperliquid Signing",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing",
+    "retrieval_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/signing.md",
+    "evidence_class": "official_documentation_direct"
+  },
+  {
+    "id": "H5",
+    "title": "Hyperliquid Builder codes",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes",
+    "retrieval_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/builder-codes.md",
+    "evidence_class": "official_documentation_direct"
+  },
+  {
+    "id": "H6",
+    "title": "Hyperliquid official SDK basic agent example",
+    "url": "https://github.com/hyperliquid-dex/hyperliquid-python-sdk/blob/8d8e554faf30b53be91deb69679aba4ee8cdf626/examples/basic_agent.py",
+    "retrieval_url": "https://raw.githubusercontent.com/hyperliquid-dex/hyperliquid-python-sdk/8d8e554faf30b53be91deb69679aba4ee8cdf626/examples/basic_agent.py",
+    "evidence_class": "official_example_code_pinned",
+    "review_note": "Read only. No SDK example was executed and no private key was provided."
+  },
+  {
+    "id": "H7",
+    "title": "Hyperliquid Info endpoint perpetuals",
+    "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals",
+    "retrieval_url": "https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals.md",
+    "evidence_class": "official_documentation_direct"
+  },
+  {
+    "id": "S1",
+    "title": "RFC 9700 Best Current Practice for OAuth 2.0 Security",
+    "url": "https://www.rfc-editor.org/rfc/rfc9700",
+    "retrieval_url": "https://www.rfc-editor.org/rfc/rfc9700.txt",
+    "evidence_class": "security_standard_direct"
+  },
+  {
+    "id": "S2",
+    "title": "AWS KMS concepts and envelope encryption",
+    "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html",
+    "evidence_class": "vendor_security_guidance_direct"
+  },
+  {
+    "id": "S3",
+    "title": "OWASP Secrets Management Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+    "evidence_class": "security_guidance_direct"
+  },
+  {
+    "id": "S4",
+    "title": "AWS Secrets Manager rotation",
+    "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+    "evidence_class": "vendor_security_guidance_direct"
+  }
+]

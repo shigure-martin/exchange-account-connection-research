@@ -1,0 +1,64 @@
+{
+  "review_date": "2026-12-08",
+  "timezone": "Asia/Shanghai",
+  "entries": [
+    {
+      "url": "https://developers.binance.com/docs/login/introduction",
+      "observed_status": 202,
+      "observed_body_bytes": 0,
+      "limitation": "Direct official request was challenged. Rendered official text was obtained through Jina Reader, not a direct successful official fetch."
+    },
+    {
+      "url": "https://developers.binance.com/docs/binance_link/link-and-trade",
+      "observed_status": 202,
+      "observed_body_bytes": 0,
+      "observed_header": "x-amzn-waf-action: challenge",
+      "limitation": "A 302 redirect to the new docs preceded an empty HTTP 202 challenge. A successful HTTP connection was not treated as documentation evidence."
+    },
+    {
+      "url": "https://www.binance.com/en/link",
+      "observed_status": 202,
+      "observed_body_bytes": 0,
+      "limitation": "Direct request returned no content. Reader rendering reported an OMS Toolkit final URL and onboarding text."
+    },
+    {
+      "url": "https://www.bybit.com/en/help-center/article/How-to-Connect-to-Third-Party-Platforms-via-Quick-Connect",
+      "observed_status": 200,
+      "limitation": "Discovered candidate URL returned an unsupported-article placeholder with an empty article payload. Excluded as evidence. Final merchant OAuth conclusions use current official API Broker guidance, source B7, instead."
+    },
+    {
+      "url": "https://www.bybit.com/en/broker",
+      "observed_status": 200,
+      "limitation": "Direct HTML text was an application shell. Broker program text reviewed through Reader rendering."
+    },
+    {
+      "url": "https://developers.binance.com/en/docs/products/binance-open-api/scopes",
+      "limitation": "Initial rendering contained only table headings. Final manifest retrieval on 2026-12-08 included scope rows; final report cites create:apikey and user:status from that reviewed payload. Rendering completeness can vary between requests."
+    },
+    {
+      "url": "https://developers.binance.com/docs/binance_link/link-and-trade/fast-api",
+      "limitation": "Initial rendering showed only schema. Final manifest retrieval included HTTP methods, create/status endpoint paths, Bearer headers and apiKeyPublicKey semantics. Application approval, exact per-endpoint scope combinations, revocation behavior, errors and RSA encryption padding still require confirmation."
+    },
+    {
+      "url": "https://github.com/bybit-exchange/docs/tree/main",
+      "limitation": "Discovery found main was stale. Final evidence uses the default master branch pinned to a5bd1c15f575cc9e97ef719aa8f0a5a7e834286d, dated 2026-12-07."
+    },
+    {
+      "url": "https://bybit-exchange.github.io/docs/v5/broker/account-info",
+      "limitation": "Old source path was absent from the current pinned default branch. Final B4 source uses broker/exchange-broker/account-info.mdx; current API Broker OAuth guidance was found under broker/api-broker/guidance.mdx."
+    },
+    {
+      "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/builder-tools.md",
+      "observed_status": 200,
+      "limitation": "Page Not Found text, excluded from evidence. Current specific API and builder-code pages were used instead."
+    }
+  ],
+  "validation_not_performed": [
+    "No exchange account login or application submission",
+    "No OAuth authorization or credential creation",
+    "No SDK authorization helper execution",
+    "No wallet connection, signature or transaction",
+    "No live or testnet orders",
+    "No commercial eligibility, legal compliance or regional availability determination"
+  ]
+}

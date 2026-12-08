@@ -1,0 +1,9 @@
+.research-cache/
+__pycache__/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
