@@ -1,5 +1,5 @@
 {
-  "review_date": "2026-12-08",
+  "review_date": "2026-12-09",
   "timezone": "Asia/Shanghai",
   "entries": [
     {
@@ -51,6 +51,36 @@
       "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/builder-tools.md",
       "observed_status": 200,
       "limitation": "Page Not Found text, excluded from evidence. Current specific API and builder-code pages were used instead."
+    },
+    {
+      "url": "https://www.okx.com/en/broker",
+      "observed_status": 200,
+      "limitation": "Via Jina Reader (US egress), redirected to https://www.okx.com/en-us/connect/home (OKX Connect Program). Full OKX OAuth endpoint docs are explicitly BD-gated in O1/O3 ('To receive documents for OAuth, please contact your BD.') and are not publicly accessible without onboarding."
+    },
+    {
+      "url": "https://www.bitget.com/api-doc/broker/fast-api",
+      "observed_status": 200,
+      "limitation": "Legacy candidate URL redirected to https://www.bitget.com/docs/uta/uta-intro; excluded as FastAPI evidence. Current official FastAPI guide was retrieved directly as markdown at https://www.bitget.com/docs/uta/fastapi-integration-guide.md (source BG1)."
+    },
+    {
+      "url": "https://www.bitget.com/docs/common/fastapi-integration-guide",
+      "observed_status": 404,
+      "limitation": "Candidate URL returned 404 Not Found; excluded as evidence. Replaced by verified direct markdown source BG1."
+    },
+    {
+      "url": "https://www.bitget.com/support/articles/360000329013",
+      "observed_status": 200,
+      "limitation": "Candidate support article URL rendered 'Page not found'; excluded as evidence. Official self-service Fast API configuration article was verified at https://www.bitget.com/support/articles/12560603899224 (source BG2)."
+    },
+    {
+      "url": "https://www.gate.com/docs/broker-api/",
+      "observed_status": 403,
+      "limitation": "Direct request returned HTTP 403 Forbidden; Reader rendering returned 404 Page Not Found (likewise for gate.io/docs/broker-api/ and gate.com/docs/developers/broker/en/). Excluded as evidence; Gate research relies on verified sources G1-G5 and flags private Fast Connect as pending BD confirmation."
+    },
+    {
+      "url": "https://www.asterdex.com/en/api-wallet",
+      "observed_status": 200,
+      "limitation": "Reader rendering triggered a restricted-jurisdiction banner ('You're accessing ASTER from a restricted jurisdiction. Only withdrawals are available.'). Technical V3 specifications were retrieved directly from pinned official GitHub repositories (sources A1-A3, A5)."
     }
   ],
   "validation_not_performed": [

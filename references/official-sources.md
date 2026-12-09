@@ -1,6 +1,6 @@
 # 官方资料与证据索引
 
-核查日期：2026 年 12 月 8 日。编号与各报告中的引用一一对应。每条只摘录支持结论的必要短句；未转载全文。完整来源 URL、实际获取 URL、证据类型、获取时间及响应 SHA-256 分别见 [来源目录](source-catalog.json) 和 [抓取清单](retrieval-manifest.json)。
+核查日期：2026 年 12 月 9 日（Bybit、Binance、Hyperliquid 与安全标准核查于 2026-12-08；OKX、Bitget、Gate、Lighter、Aster 核查于 2026-12-09）。编号与各报告中的引用一一对应。每条只摘录支持结论的必要短句；未转载全文。完整来源 URL、实际获取 URL、证据类型、获取时间及响应 SHA-256 分别见 [来源目录](source-catalog.json) 和 [抓取清单](retrieval-manifest.json)。
 
 ## 如何理解证据
 
@@ -225,6 +225,314 @@
 **Info endpoint perpetuals** — [官方文档](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint/perpetuals)
 
 读取方式：官方 GitBook Markdown 直读。支持：使用实际账户地址查询 perpetuals 账户与仓位状态；与公共行情查询区分。
+
+## OKX
+
+### O1
+
+**OKX Broker API V5 documentation** — [官方文档](https://www.okx.com/docs-v5/broker_en/)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> With OKX OAuth 2.0, users can trade with OKX after one-click authorization from third-party applications. No password or account API key is required.
+> To receive documents for OAuth, please contact your BD.
+
+支持：Fully Disclosed Broker（API Broker 与 OAuth Broker）和 DMA Broker 区分、Authorization code mode 与 PKCE mode（`TERMID`）、Bearer access token 有效 1 小时 / refresh token 有效 3 天、刷新立即作废旧 token、`read_only` / `trade` 均不含子账户模块、Fast API 申请材料（IP 白名单、Redirect URL、Logo、Fast API permissions、Cross Domain Name）。**不支持**：未联系 BD 自行猜测 OAuth 端点或认定所有账户/策略单均支持相同授权。
+
+### O2
+
+**OKX Broker / OKX Connect Program entry** — [官方入口](https://www.okx.com/en/broker) · [本次渲染最终页面](https://www.okx.com/en-us/connect/home)
+
+读取方式：官方页面经第三方文本渲染；本次渲染重定向至 OKX Connect Program 页面。
+
+必要引文：
+> Allow one-touch logins via OAuth mode, a more seamless and secure way to connect with customers.
+
+支持：OKX 在不同区域站点并存 Broker 与 OKX Connect 品牌入口，页面提供 Fast API、第三方 IP 白名单与 Connect 文档链接。
+
+### O3
+
+**OKX Connect API V5 documentation** — [官方文档](https://app.okx.com/docs-v5/connect_en)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> There are 2 types of OKX-Connect. API Connect and OAuth Connect.
+
+支持：OKX Connect 区域对应规范、下单 `tag` 归因、与 O1 一致的 OAuth 2.0 模式/生命周期/权限及 BD 文档门控；US 区域示例域名为 `https://us.okx.com/api/v5/asset/currencies`。
+
+### O4
+
+**Introduction of rules on OKX Connect** — [官方规则入口](https://app.okx.com/help/introduction-of-rules-on-okx-connect) · [本次渲染最终页面](https://www.okx.com/en-us/help/introduction-of-rules-on-okx-connect)
+
+读取方式：官方页面经第三方文本渲染（页面标注发布于 2026-02-09）。
+
+必要引文：
+> Currently, only API channel support placing multiple strategy orders, including: TP / SL order under one-way mode, TP / SL order under hedge mode, plan order, iceberg order, TWAP order, etc.
+
+支持：签约与两日初审流程说明、OKX US 规则仅列 Spot，以及策略单渠道差异风险提醒（须向全球站 BD 核实各渠道实际覆盖）。
+
+### O5
+
+**OKX Fast API Launch** — [官方帮助文档](https://www.okx.com/en-us/help/almost-api-launch)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> Fast API allows users to log in through OAuth mode and authorize the access token to generate API Keys automatically on behalf of the user.
+> Only selected brokers support the Fast API function.
+
+支持：Fast API 免手工复制密钥体验、自动绑定经纪商 IP 白名单，以及仅向选定经纪商开放的准入限制。
+
+### O6
+
+**OKX Third Party App IP Whitelist Launch** — [官方帮助文档](https://www.okx.com/en-us/help/third-party-app-ip-whitelist-launch)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> IP address in IPv4 or IPv6 in CIDR format
+
+支持：经纪商登记公网 IPv4/IPv6 CIDR、OKX 不向终端用户暴露经纪商 IP 及更新需通知 OKX。
+
+## Bitget
+
+### BG1
+
+**Bitget FastAPI Integration Guide (UTA)** — [官方文档](https://www.bitget.com/docs/uta/fastapi-integration-guide) · [直读 Markdown](https://www.bitget.com/docs/uta/fastapi-integration-guide.md)
+
+读取方式：官方 Markdown 直读。
+
+必要引文：
+> The created API Key has read and write permissions, excluding withdrawal and P2P permissions.
+> Yes, the bound IP addresses will be updated automatically.
+
+支持：Bitget OAuth Broker FastAPI 完整三步流程（`/en/account/oauth` 跳转、`SHA256withRSA` 签名、±5 分钟 `timestamp`、`serialNo` 防重放、服务端 POST 回调 RSA 加密下发 `apiKey`/`passphrase`/`secret`、前端回跳加密 `state`）、默认排除提现与 P2P、自动绑定且动态同步 IP 白名单。Java 示例使用 `Cipher.getInstance("RSA")`，精确加解密 padding 与撤权接口仍须向官方确认。
+
+### BG2
+
+**Self-Service Management for OAuth Broker Fast API Configuration** — [官方支持文章](https://www.bitget.com/support/articles/12560603899224)
+
+读取方式：官方页面经第三方文本渲染（页面标注发布于 2026-10-30）。
+
+必要引文：
+> Ensure your public key is in RSA PKCS8 2048-bit format before submission, as it cannot be changed later.
+> Each callback URL can be bound to a maximum of 30 IP addresses.
+
+支持：Broker Portal 首次人工审核 + 后续 2FA 自助修改 Callback URL 与 IP 白名单（每回调最多 30 个 IP）、自动生成 `clientId`，以及 RSA 公钥提交获批后不可自助修改的强约束。
+
+### BG3
+
+**Bitget Broker Program** — [官方页面](https://www.bitget.com/broker)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> One-click authorization and sign-in with OAuth for a more secure and convenient way to connect with users.
+
+支持：Fully Disclosed API Broker 与 OAuth Brokers 分类、申请流程及官方商务联系方式（`broker@bitget.com` / `@Bitget_Broker_Ops`）。
+
+### BG4
+
+**Bitget API Broker Integration Guide (UTA)** — [官方文档](https://www.bitget.com/docs/uta/broker/api-broker) · [直读 Markdown](https://www.bitget.com/docs/uta/broker/api-broker.md)
+
+读取方式：官方 Markdown 直读。
+
+必要引文：
+> If the API Key can call the UTA Get Account Info endpoint and receives a normal response, the account is in Unified Trading Account mode; if it returns error code "40084", the account is in Classic Account mode.
+
+支持：REST `X-CHANNEL-API-CODE` 与 WS `apiCode` 返佣归因、UTA（V3）与 Classic（V2）接口区分及通过错误码 `40084` 识别账户模式。
+
+### BG5
+
+**Bitget Agent Hub documentation (UTA)** — [官方文档](https://www.bitget.com/docs/uta/agent-hub) · [直读 Markdown](https://www.bitget.com/docs/uta/agent-hub.md)
+
+读取方式：官方 Markdown 直读。
+
+必要引文：
+> An Agentic account is a separate trading account. Its funds are not the same as your main account.
+
+支持：明确 Bitget Agent Hub（`https://agent.bitget.com/mcp`）绑定独立隔离的 Agentic 子账户且每笔交易需人工确认，不可替代对用户既有主账户的 SaaS 仓位管理。
+
+## Gate
+
+### G1
+
+**Gate Broker Program** — [官方页面](https://www.gate.com/broker)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> Yes. API brokers who pass our review can apply for an additional “X-Gate-Channel ID” and earn rebates from transactions of existing Gate users.
+
+支持：Portal Broker 与 API Brokers 分类、BD 申请入口、`X-Gate-Channel ID` 存量用户返佣归因以及美国站地区提示。**不支持**：推导公开免 Key OAuth / Fast Connect 协议或自动获批资格。
+
+### G2
+
+**Gate API v4 documentation** — [官方文档](https://www.gate.com/docs/developers/apiv4/en/)
+
+读取方式：官方页面经第三方文本渲染。
+
+支持：核实 Gate 公开 API v4 体系以常规 APIv4 Key/Secret 鉴权为主，包含 Broker 佣金与子账户余额模型，但未公开面向第三方商户的 OAuth 2.0 / Fast Connect 发 Key 规范。
+
+### G3
+
+**Gate Help Center: How to Create and Manage API Keys** — [官方帮助文档](https://www.gate.com/help/guide/faq/17521/how-to-utilize-api)
+
+读取方式：官方页面经第三方文本渲染。
+
+支持：核实标准手工创建 APIv4 Key 的 IP 绑定与 Read Only / Read and Write 权限模型，作为未获私有快捷连接时的边界参照。
+
+### G4
+
+**Gate for AI official repository README** — [固定源码](https://github.com/gate/gate-for-ai/blob/e1744a1f1e6b4e245f46ee8cda90a2c14f6fae40/README.md)
+
+读取方式：官方 GitHub 仓库固定提交直读。
+
+支持：证实 Gate 远端 MCP（`https://api.gatemcp.ai/mcp/exchange`）采用 OAuth2 鉴权访问 300+ CEX 交易与账户工具。
+
+### G5
+
+**Gate MCP Server CEX OAuth2 and tool reference** — [固定源码](https://github.com/gate/gate-mcp/blob/4cb7acfdba2c6c19bfc04d51f988492aa013af5f/gate-exchange/gate-exchange-mcp.md)
+
+读取方式：官方 GitHub 仓库固定提交直读。
+
+必要引文：
+> For ordinary matching, `base` includes `read` and `asset`, so it is not a read-only switch.
+> For PKCE, use `https://api.gatemcp.ai/mcp/exchange` as the `resource`; do not reuse tokens issued for CLI APIv4 or other resources.
+
+支持：证实 Gate 底层具备细粒度 OAuth2 + PKCE 能力，同时明确 `base` 非只读、严禁跨资源复用 MCP token、已退休子账户/API Key 管理工具；不可直接挪用为通用多租户 SaaS 交易通道。
+
+## Lighter
+
+### L1
+
+**Lighter API keys** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/api-keys) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/api-keys.md)
+
+读取方式：官方 GitBook Markdown 直读。
+
+必要引文：
+> Secure withdrawals only need the API key because they can only go back to the L1 address that created the account.
+> The account's L1 wallet signs every change through setApiKeyRestrictions, so someone who holds only the API private key cannot loosen the limits.
+
+支持：API Key 槽位（0–3 保留，4–254 可用，255 查全部）、无限制 Key 可发退回原 L1 的 Secure Withdrawal、L1 签名 `setApiKeyRestrictions`（≤16 市场、≤16 单 IP、≤180 天有效期，启用市场白名单即协议层禁提现/转账报 `71003`）、auth token（最长 8h）、只读 token（5m–10y，创建耗 10,000 weight）与合约钱包限制。
+
+### L2
+
+**Lighter Create accounts programmatically** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically.md)
+
+读取方式：官方 GitBook Markdown 直读。
+
+必要引文：
+> Create a Lighter account for a user and register an API key for your app, with a single wallet signature.
+> Each sub-account needs its own API key registered.
+
+支持：首次充值自动建账户、`accountsByL1Address` 查 `account_index`、`ChangeECDSAPubKey` 单次 L1 签名注册、槽位覆盖风险、多子账户独立注册 Key 及服务端 KMS 托管建议。
+
+### L3
+
+**Lighter ECDSA API keys** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys.md)
+
+读取方式：官方 GitBook Markdown 直读。
+
+必要引文：
+> On Lighter Core, ECgFp5 Schnorr keys will be deprecated after a transition period in which both types work.
+> Register the public key `0x02` followed by 32 zero bytes at that index. ... Revoking doesn't need the L1 wallet signature.
+
+支持：secp256k1 ECDSA（`key_type: 1`、33 字节压缩公钥、64 字节无 `v` 签名）、Lighter Core 上 Schnorr 废弃提醒与 Robinhood Chain 差异、L2 `ChangeECDSAPubKey`（tx 54）及无需 L1 签名的自吊销机制（旧 Key 立即报 `21108`）。
+
+### L4
+
+**Lighter Core concepts** — [官方文档](https://docs.lighter.xyz/developers/getting-started/core-concepts) · [直读 Markdown](https://docs.lighter.xyz/developers/getting-started/core-concepts.md)
+
+读取方式：官方 GitBook Markdown 直读。
+
+必要引文：
+> Keep cancels off keys that send slower transactions.
+
+支持：主账户（向上递增）与子账户（从 `2^48 - 2` 向下递减）编号规则、按 API Key 排队与 speed bump 阻塞效应、吃单与撤单分 Key 建议以及拒绝交易是否消耗 nonce 的重试规范。
+
+### L5
+
+**Lighter Partner Attribution** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/partner-attribution) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/partner-attribution.md)
+
+读取方式：官方 GitBook Markdown 直读。
+
+必要引文：
+> The program is permissionless, allowing any account index to be used to collect fees, including subaccounts.
+
+支持：`ApproveIntegrator` 无审批归因、每客户最多 4 个 Partner、非零费率要求 Plus/Premium 档位 + L1 签名、全 0 费率 L2 撤回机制。
+
+### L6
+
+**Lighter official Python SDK system_setup example** — [固定源码](https://github.com/elliottech/lighter-python/blob/0b35ac7eee9936d1e4c5c02687ebe7ccb180f44c/examples/system_setup.py)
+
+读取方式：官方 SDK 源码直读，未执行。支持：核实测试网入口、多账号查询、`create_api_key` 与 `change_api_key` 调用顺序。
+
+### L7
+
+**Lighter official Python SDK api_key_restrictions example** — [固定源码](https://github.com/elliottech/lighter-python/blob/0b35ac7eee9936d1e4c5c02687ebe7ccb180f44c/examples/accounts/api_key_restrictions.py)
+
+读取方式：官方 SDK 源码直读，未执行。支持：核实官方 SDK 调用 `setApiKeyRestrictions` 的示例形态。
+
+## Aster
+
+### A1
+
+**Aster API Overview (V1 vs V3)** — [固定源码](https://github.com/asterdex/api-docs/blob/4dbab470904572d44accc9e8c5281d34ffdaa3d4/Aster%20API%20Overview.md)
+
+读取方式：官方 GitHub 文档固定提交直读。
+
+必要引文：
+> Starting from March 25, 2026, V1 new API Key creation is no longer supported. Existing API Keys will continue to work.
+
+支持：V1 停止新建 API Key、全面转向基于 Aster L1 的 V3 API Wallet / Agent Web3 签名、nonce 防重放与 `Noop` 加速撤单。
+
+### A2
+
+**Aster Futures API V3 reference** — [固定源码](https://github.com/asterdex/api-docs/blob/4dbab470904572d44accc9e8c5281d34ffdaa3d4/V3(Recommended)/EN/aster-finance-futures-api-v3.md)
+
+读取方式：官方 GitHub 文档固定提交直读。
+
+必要引文：
+> `POST /fapi/v3/registerAndApproveAgent` ... `domain.chainId` must be set to the value of the request parameter `signatureChainId` (`56` for EVM addresses, `101` for Solana addresses) — do not use the fixed value `1666`.
+> The limits on the API are based on the IPs, not the API keys.
+
+支持：公开无鉴权端点 `POST /fapi/v3/registerAndApproveAgent` 完整参数（`canSpotTrade`/`canPerpTrade`/`canWithdraw`/`ipWhitelist`/`expired`/`nonce` ≤10s）、EVM/Solana 双签名支持、每 Agent 100-nonce 滑动窗口与 `nonceWindow`、IP 级限流与 HTTP 418 封禁、`POST /fapi/v3/subAccountTransfer` 允许交易权 Agent 执行主/子账户内部划转，以及 Builder 查询端点与隐私模式限制。
+
+### A3
+
+**Aster API Docs Changelog** — [固定源码](https://github.com/asterdex/api-docs/blob/4dbab470904572d44accc9e8c5281d34ffdaa3d4/CHANGELOG.md)
+
+读取方式：官方 GitHub 文档固定提交直读。
+
+必要引文：
+> Starting 2026-09-01 00:00 UTC, all authenticated V3 API endpoints will only be accessible once the main wallet linked to the Aster account has completed a deposit.
+
+支持：主钱包充值门槛（`-5050 DEPOSIT_REQUIRED`）及例外范围（Agent Wallet 与 Builder 端点不受影响）、2026-11-02 移除 `future v1 api`、`guardedCancelOrder`、`nonceWindow` 与 Builder 佣金端点更新记录。
+
+### A4
+
+**Aster Authorized API Wallets page** — [官方页面](https://www.asterdex.com/en/api-wallet)
+
+读取方式：官方页面经第三方文本渲染。
+
+必要引文：
+> You're accessing ASTER from a restricted jurisdiction. Only withdrawals are available.
+
+支持：核实官方 Pro API (V3) Authorized API Wallets 管理界面、官方文档入口以及受限司法辖区访问拦截（仅允许平仓与提现）。
+
+### A5
+
+**Aster official Skills Hub V3 auth specification** — [固定源码](https://github.com/asterdex/aster-skills-hub/blob/9e8bbd8671f52ecbca3b9a4972d5e43872dddc8d/skills/aster-api-auth-v3/SKILL.md)
+
+读取方式：官方 GitHub 仓库固定提交直读，仅作研究材料阅读，未执行。
+
+必要引文：
+> The chainId `1666` used in the EIP-712 signing domain is an off-chain signing identifier specific to AsterDex.
+
+支持：明确日常 V3 交易签名使用的 `chainId=1666` 是 AsterDex 专用链下签名标识，与链上充值链 ID 及授权接口 `signatureChainId=56` 严格区分。
 
 ## 安全标准与实施参考
 

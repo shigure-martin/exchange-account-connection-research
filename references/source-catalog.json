@@ -160,6 +160,230 @@
     "evidence_class": "official_documentation_direct"
   },
   {
+    "id": "O1",
+    "title": "OKX Broker API V5 documentation (FD, OAuth Broker, Fast API, DMA)",
+    "url": "https://www.okx.com/docs-v5/broker_en/",
+    "retrieval_url": "https://r.jina.ai/https://www.okx.com/docs-v5/broker_en/",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Covers Non-Disclosed/DMA broker, Fully Disclosed API/OAuth broker, Authorization Code vs PKCE, Bearer token TTL (1h access / 3d refresh), read_only/trade scopes (excluding sub-account modules), and Fast API onboarding. Full OAuth endpoint docs require contacting BD."
+  },
+  {
+    "id": "O2",
+    "title": "OKX Broker / OKX Connect Program entry",
+    "url": "https://www.okx.com/en/broker",
+    "retrieval_url": "https://r.jina.ai/https://www.okx.com/en/broker",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Renderer reported redirect to https://www.okx.com/en-us/connect/home (OKX Connect Program) with links to Fast API, Third-party IP allowlist and Connect docs."
+  },
+  {
+    "id": "O3",
+    "title": "OKX Connect API V5 documentation",
+    "url": "https://app.okx.com/docs-v5/connect_en",
+    "retrieval_url": "https://r.jina.ai/https://app.okx.com/docs-v5/connect_en",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Regional/US OKX Connect counterpart to OKX Broker docs; confirms API Connect vs OAuth Connect, Fast API, tag attribution and BD-gated OAuth endpoint documentation."
+  },
+  {
+    "id": "O4",
+    "title": "Introduction of rules on OKX Connect",
+    "url": "https://app.okx.com/help/introduction-of-rules-on-okx-connect",
+    "retrieval_url": "https://r.jina.ai/https://app.okx.com/help/introduction-of-rules-on-okx-connect",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Rendered final URL https://www.okx.com/en-us/help/introduction-of-rules-on-okx-connect. Notes regional product limits (OKX US spots) and FAQ stating strategy orders are only supported on API channel."
+  },
+  {
+    "id": "O5",
+    "title": "OKX Fast API Launch",
+    "url": "https://www.okx.com/en-us/help/almost-api-launch",
+    "retrieval_url": "https://r.jina.ai/https://www.okx.com/en-us/help/almost-api-launch",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Describes OAuth-driven Fast API key auto-creation bound to broker IP whitelist; explicitly notes only selected brokers support Fast API."
+  },
+  {
+    "id": "O6",
+    "title": "OKX Third Party App IP Whitelist Launch",
+    "url": "https://www.okx.com/en-us/help/third-party-app-ip-whitelist-launch",
+    "retrieval_url": "https://r.jina.ai/https://www.okx.com/en-us/help/third-party-app-ip-whitelist-launch",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents public IPv4/IPv6 CIDR registration for third-party brokers and user-side binding workflow."
+  },
+  {
+    "id": "BG1",
+    "title": "Bitget FastAPI Integration Guide (UTA)",
+    "url": "https://www.bitget.com/docs/uta/fastapi-integration-guide",
+    "retrieval_url": "https://www.bitget.com/docs/uta/fastapi-integration-guide.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown specification of Bitget OAuth Broker FastAPI: RSA PKCS8 2048-bit key pair, SHA256withRSA redirect signing, encrypted server-to-server callback delivering apiKey/passphrase/secret, no withdrawal/P2P permissions, and automatic IP whitelist sync."
+  },
+  {
+    "id": "BG2",
+    "title": "Bitget Self-Service Management for OAuth Broker Fast API Configuration",
+    "url": "https://www.bitget.com/support/articles/12560603899224",
+    "retrieval_url": "https://r.jina.ai/https://www.bitget.com/support/articles/12560603899224",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Published 2026-10-30. Confirms initial review workflow, 2FA-protected self-service updates for Callback URL and IP Whitelist (max 30 IPs per callback), and immutability of submitted RSA public key."
+  },
+  {
+    "id": "BG3",
+    "title": "Bitget Broker Program",
+    "url": "https://www.bitget.com/broker",
+    "retrieval_url": "https://r.jina.ai/https://www.bitget.com/broker",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Lists Fully Disclosed API Broker and OAuth Brokers, onboarding flow, and official broker contact broker@bitget.com."
+  },
+  {
+    "id": "BG4",
+    "title": "Bitget API Broker Integration Guide (UTA)",
+    "url": "https://www.bitget.com/docs/uta/broker/api-broker",
+    "retrieval_url": "https://www.bitget.com/docs/uta/broker/api-broker.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown covering X-CHANNEL-API-CODE / WS apiCode attribution for UTA and Classic accounts and error 40084 detection of Classic vs UTA."
+  },
+  {
+    "id": "BG5",
+    "title": "Bitget Agent Hub documentation (UTA)",
+    "url": "https://www.bitget.com/docs/uta/agent-hub",
+    "retrieval_url": "https://www.bitget.com/docs/uta/agent-hub.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown documenting Bitget Agenthub (https://agent.bitget.com/mcp) and isolated Agentic sub-accounts; not a substitute for third-party SaaS management of existing main accounts."
+  },
+  {
+    "id": "G1",
+    "title": "Gate Broker Program",
+    "url": "https://www.gate.com/broker",
+    "retrieval_url": "https://r.jina.ai/https://www.gate.com/broker",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Covers Portal Broker and API Brokers, BD onboarding, and X-Gate-Channel ID for existing-user rebate attribution. Does not publish an open OAuth/Fast Connect protocol."
+  },
+  {
+    "id": "G2",
+    "title": "Gate API v4 documentation",
+    "url": "https://www.gate.com/docs/developers/apiv4/en/",
+    "retrieval_url": "https://r.jina.ai/https://www.gate.com/docs/developers/apiv4/en/",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Public API v4 reference reviewed; confirms HMAC APIv4 model and broker commission models, with no public OAuth2/Fast Connect merchant key-issuance spec."
+  },
+  {
+    "id": "G3",
+    "title": "Gate Help Center: How to Create and Manage API Keys",
+    "url": "https://www.gate.com/help/guide/faq/17521/how-to-utilize-api",
+    "retrieval_url": "https://r.jina.ai/https://www.gate.com/help/guide/faq/17521/how-to-utilize-api",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Confirms standard manual APIv4 key creation, IP binding and Read Only / Read and Write permission model."
+  },
+  {
+    "id": "G4",
+    "title": "Gate for AI official repository README",
+    "url": "https://github.com/gate/gate-for-ai/blob/e1744a1f1e6b4e245f46ee8cda90a2c14f6fae40/README.md",
+    "retrieval_url": "https://raw.githubusercontent.com/gate/gate-for-ai/e1744a1f1e6b4e245f46ee8cda90a2c14f6fae40/README.md",
+    "evidence_class": "official_example_documentation_pinned",
+    "review_note": "Pinned official README documenting Gate remote MCP endpoints including OAuth2-protected https://api.gatemcp.ai/mcp/exchange."
+  },
+  {
+    "id": "G5",
+    "title": "Gate MCP Server CEX OAuth2 and tool reference",
+    "url": "https://github.com/gate/gate-mcp/blob/4cb7acfdba2c6c19bfc04d51f988492aa013af5f/gate-exchange/gate-exchange-mcp.md",
+    "retrieval_url": "https://raw.githubusercontent.com/gate/gate-mcp/4cb7acfdba2c6c19bfc04d51f988492aa013af5f/gate-exchange/gate-exchange-mcp.md",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Pinned official reference detailing Gate OAuth2/PKCE resource binding for /mcp/exchange, non-read-only semantics of base scope, and prohibition against reusing MCP tokens for CLI APIv4 or other resources."
+  },
+  {
+    "id": "L1",
+    "title": "Lighter API keys",
+    "url": "https://docs.lighter.xyz/developers/integration-guides/api-keys",
+    "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/api-keys.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown covering API key slots 0-254 (0-3 reserved), permissions (including secure withdrawals back to creator L1), auth tokens (max 8h), read-only tokens (5m-10y, 10000 weight), maker-only keys, and L1-signed setApiKeyRestrictions."
+  },
+  {
+    "id": "L2",
+    "title": "Lighter Create accounts programmatically",
+    "url": "https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically",
+    "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown detailing single-wallet-signature onboarding via ChangeECDSAPubKey, deposit-triggered account creation, sub-account separate API keys, and server KMS storage guidance."
+  },
+  {
+    "id": "L3",
+    "title": "Lighter ECDSA API keys",
+    "url": "https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys",
+    "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown covering secp256k1 ECDSA key_type 1, ECgFp5 Schnorr deprecation on Lighter Core, L2 ChangeECDSAPubKey (tx 54), on-chain multisig registration, and L1-free revocation via 0x02+32-zero-byte pubkey."
+  },
+  {
+    "id": "L4",
+    "title": "Lighter Core concepts",
+    "url": "https://docs.lighter.xyz/developers/getting-started/core-concepts",
+    "retrieval_url": "https://docs.lighter.xyz/developers/getting-started/core-concepts.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown covering L1 address, master vs sub-account index numbering, per-key nonce streams, speed bumps, and workload separation across API key indexes."
+  },
+  {
+    "id": "L5",
+    "title": "Lighter Partner Attribution",
+    "url": "https://docs.lighter.xyz/developers/integration-guides/partner-attribution",
+    "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/partner-attribution.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown covering permissionless ApproveIntegrator (max 4 partners/client), Plus/Premium requirement for non-zero fees, L1 vs L2 signing rules, and zero-fee revocation."
+  },
+  {
+    "id": "L6",
+    "title": "Lighter official Python SDK system_setup example",
+    "url": "https://github.com/elliottech/lighter-python/blob/0b35ac7eee9936d1e4c5c02687ebe7ccb180f44c/examples/system_setup.py",
+    "retrieval_url": "https://raw.githubusercontent.com/elliottech/lighter-python/0b35ac7eee9936d1e4c5c02687ebe7ccb180f44c/examples/system_setup.py",
+    "evidence_class": "official_example_code_pinned",
+    "review_note": "Read only; not executed. Demonstrates accounts_by_l1_address lookup, create_api_key, change_api_key, and check_client."
+  },
+  {
+    "id": "L7",
+    "title": "Lighter official Python SDK api_key_restrictions example",
+    "url": "https://github.com/elliottech/lighter-python/blob/0b35ac7eee9936d1e4c5c02687ebe7ccb180f44c/examples/accounts/api_key_restrictions.py",
+    "retrieval_url": "https://raw.githubusercontent.com/elliottech/lighter-python/0b35ac7eee9936d1e4c5c02687ebe7ccb180f44c/examples/accounts/api_key_restrictions.py",
+    "evidence_class": "official_example_code_pinned",
+    "review_note": "Read only; not executed. Official SDK reference for L1-signed setApiKeyRestrictions."
+  },
+  {
+    "id": "A1",
+    "title": "Aster API Overview (V1 vs V3)",
+    "url": "https://github.com/asterdex/api-docs/blob/4dbab470904572d44accc9e8c5281d34ffdaa3d4/Aster%20API%20Overview.md",
+    "retrieval_url": "https://raw.githubusercontent.com/asterdex/api-docs/4dbab470904572d44accc9e8c5281d34ffdaa3d4/Aster%20API%20Overview.md",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Confirms V1 new API Key creation ceased on 2026-03-25 and V3 migrates authentication to API Wallet / Agent Web3 signing on Aster L1."
+  },
+  {
+    "id": "A2",
+    "title": "Aster Futures API V3 reference",
+    "url": "https://github.com/asterdex/api-docs/blob/4dbab470904572d44accc9e8c5281d34ffdaa3d4/V3(Recommended)/EN/aster-finance-futures-api-v3.md",
+    "retrieval_url": "https://raw.githubusercontent.com/asterdex/api-docs/4dbab470904572d44accc9e8c5281d34ffdaa3d4/V3(Recommended)/EN/aster-finance-futures-api-v3.md",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Primary specification of POST /fapi/v3/registerAndApproveAgent (EVM EIP-712 chainId=signatureChainId=56 and Solana Ed25519 chainId=101), V3 nonce/nonceWindow, IP-based rate limits, subAccountTransfer agent capabilities, and Builder query endpoints."
+  },
+  {
+    "id": "A3",
+    "title": "Aster API Docs Changelog",
+    "url": "https://github.com/asterdex/api-docs/blob/4dbab470904572d44accc9e8c5281d34ffdaa3d4/CHANGELOG.md",
+    "retrieval_url": "https://raw.githubusercontent.com/asterdex/api-docs/4dbab470904572d44accc9e8c5281d34ffdaa3d4/CHANGELOG.md",
+    "evidence_class": "official_documentation_source_pinned",
+    "review_note": "Confirms 2026-09-01 main wallet deposit requirement (-5050 DEPOSIT_REQUIRED), 2026-11-02 removal of future v1 api docs, guarded cancel, nonceWindow, and builder commission endpoints."
+  },
+  {
+    "id": "A4",
+    "title": "Aster Authorized API Wallets page",
+    "url": "https://www.asterdex.com/en/api-wallet",
+    "retrieval_url": "https://r.jina.ai/https://www.asterdex.com/en/api-wallet",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Confirms Pro API (V3) Authorized API Wallets UI, official docs link, and restricted-jurisdiction notice returned from US renderer egress."
+  },
+  {
+    "id": "A5",
+    "title": "Aster official Skills Hub V3 auth specification",
+    "url": "https://github.com/asterdex/aster-skills-hub/blob/9e8bbd8671f52ecbca3b9a4972d5e43872dddc8d/skills/aster-api-auth-v3/SKILL.md",
+    "retrieval_url": "https://raw.githubusercontent.com/asterdex/aster-skills-hub/9e8bbd8671f52ecbca3b9a4972d5e43872dddc8d/skills/aster-api-auth-v3/SKILL.md",
+    "evidence_class": "official_example_documentation_pinned",
+    "review_note": "Read as research material only; clarifies off-chain EIP-712 signing domain chainId 1666 is AsterDex-specific and unrelated to on-chain deposit chain IDs."
+  },
+  {
     "id": "S1",
     "title": "RFC 9700 Best Current Practice for OAuth 2.0 Security",
     "url": "https://www.rfc-editor.org/rfc/rfc9700",
