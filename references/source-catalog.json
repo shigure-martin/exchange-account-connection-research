@@ -70,6 +70,46 @@
     "review_note": "Dedicated low-latency connectivity has separate qualification thresholds; they are not treated as universal OAuth admission criteria."
   },
   {
+    "id": "B10",
+    "title": "Bybit FAQ — API Brokers Program",
+    "url": "https://www.bybit.com/en/help-center/article/FAQ-API-Brokers-Program",
+    "retrieval_url": "https://r.jina.ai/https://www.bybit.com/en/help-center/article/FAQ-API-Brokers-Program",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents eligible business categories, application flow, rebate tier thresholds (Level 1-3), referer Broker ID order attribution, and IP whitelisting notes."
+  },
+  {
+    "id": "B11",
+    "title": "Bybit How to Integrate With the OAuth System as a Broker",
+    "url": "https://www.bybit.com/en/help-center/article/How-to-Integrate-With-the-OAuth-System-as-a-Broker-on-Bybit",
+    "retrieval_url": "https://r.jina.ai/https://www.bybit.com/en/help-center/article/How-to-Integrate-With-the-OAuth-System-as-a-Broker-on-Bybit",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents 5-phase broker OAuth setup including pre-setup UID approval, OAuth Admin portal parameters, testnet OAuth URLs, and uid_bearer/openapi resource endpoints."
+  },
+  {
+    "id": "B12",
+    "title": "Bybit FAQ — KYB (Know Your Business)",
+    "url": "https://www.bybit.com/en/help-center/article/Business-KYC-FAQ",
+    "retrieval_url": "https://r.jina.ai/https://www.bybit.com/en/help-center/article/Business-KYC-FAQ",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents separate KYB vs Individual KYC account rule, KYB portal submission requirement, 2-3 business day typical review, 3-month Proof of Address rules, and UBO nationality/residency application of restricted countries."
+  },
+  {
+    "id": "B13",
+    "title": "Bybit Service Restricted Countries",
+    "url": "https://www.bybit.com/en/help-center/article/Service-Restricted-Countries",
+    "retrieval_url": "https://r.jina.ai/https://www.bybit.com/en/help-center/article/Service-Restricted-Countries",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Updated 2026-10-16. Lists Excluded Jurisdictions and Prohibited Parties rules under Bybit Terms & Conditions."
+  },
+  {
+    "id": "B14",
+    "title": "Bybit Introduction to Broker Dashboard",
+    "url": "https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Broker-Dashboard",
+    "retrieval_url": "https://r.jina.ai/https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Broker-Dashboard",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents API Broker vs Exchange Broker dashboard login, Tier vs Revenue Share models, Pro user exclusions, T+1 settlement, and @Bybit_Broker_Support Telegram contact."
+  },
+  {
     "id": "N1",
     "title": "Binance Login OAuth2 introduction",
     "url": "https://developers.binance.com/docs/login/introduction",
@@ -108,6 +148,22 @@
     "retrieval_url": "https://r.jina.ai/https://developers.binance.com/en/docs/products/binance-open-api/scopes",
     "evidence_class": "official_page_via_third_party_text_renderer",
     "review_note": "Initial rendering omitted table rows; final reviewed retrieval contains scope rows including create:apikey and user:status. Listing does not establish approval for our application."
+  },
+  {
+    "id": "N6",
+    "title": "Binance What Is Fast API and How Does It Work?",
+    "url": "https://www.binance.com/en/support/faq/detail/6aa7e2253c544d91b60746bfd03fd75d",
+    "retrieval_url": "https://r.jina.ai/https://www.binance.com/en/support/faq/detail/6aa7e2253c544d91b60746bfd03fd75d",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents Fast API activation via link@binance.com, mandatory verified enterprise account, dual Entity KYB + OAuth Security KYB security audit, 60x60 logo/callback setup, and single-platform-per-Binance-account Fast API constraint."
+  },
+  {
+    "id": "N7",
+    "title": "Binance How to Set Up the API Link ID?",
+    "url": "https://www.binance.com/en/support/faq/detail/a78a065d0c4846aaa1af474d8e712ab9",
+    "retrieval_url": "https://r.jina.ai/https://www.binance.com/en/support/faq/detail/a78a065d0c4846aaa1af474d8e712ab9",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents Binance Link and Trade Partner onboarding, @BinanceBrokerTeam Telegram contact, Link ID order tagging (x-<LinkID>), and historical rebate qualification rules (new user, no prior referral, below VIP 3). Current OMS Toolkit commercial terms must be confirmed with Binance VIP and Institutional team."
   },
   {
     "id": "H1",
@@ -206,6 +262,14 @@
     "retrieval_url": "https://r.jina.ai/https://www.okx.com/en-us/help/third-party-app-ip-whitelist-launch",
     "evidence_class": "official_page_via_third_party_text_renderer",
     "review_note": "Documents public IPv4/IPv6 CIDR registration for third-party brokers and user-side binding workflow."
+  },
+  {
+    "id": "O7",
+    "title": "OKX Introduction of rules on OKX brokers",
+    "url": "https://www.okx.com/help/introduction-of-rules-on-okx-brokers",
+    "retrieval_url": "https://r.jina.ai/https://www.okx.com/help/introduction-of-rules-on-okx-brokers",
+    "evidence_class": "official_page_via_third_party_text_renderer",
+    "review_note": "Documents global OKX Broker eligible business categories, API Broker vs OAuth Broker comparison, 2-day initial review and contract signing process, global product scope (Spot/Contracts/Options), non-rebate exclusions (VIP 7+, proprietary, MM, commission cards, managed sub-accounts), and strategy-order channel restriction FAQ."
   },
   {
     "id": "BG1",

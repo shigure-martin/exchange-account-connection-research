@@ -2,7 +2,7 @@
 
 面向已有仓位管理产品，评估如何让用户不再亲自生成、复制和管理 API Key 与 Secret，覆盖 5 家中心化交易所（Bybit、Binance、OKX、Bitget、Gate）与 3 家去中心化交易所（Hyperliquid、Lighter、Aster）的官方机制、准入流程及凭证安全管理。
 
-调研基准日：**2026 年 12 月 9 日，Asia/Shanghai**（Bybit、Binance、Hyperliquid 核查于 2026-12-08；OKX、Bitget、Gate、Lighter、Aster 核查于 2026-12-09）。这是公开资料研究与架构建议，不是已获交易所准入或已完成实盘集成的声明。
+调研基准日：**2026 年 12 月 10 日，Asia/Shanghai**（技术机制核查于 2026-12-08 至 2026-12-09；CEX 运营商务准入前置条件专项核查于 2026-12-10）。这是公开资料研究与架构建议，不是已获交易所准入或已完成实盘集成的声明。
 
 ## 核心结论
 
@@ -29,6 +29,13 @@
 ## 阅读导航
 
 - [完整调研报告](docs/research-report.md)：8 家交易所横向比较、选型建议与迁移路径。
+- **运营商务准入评估（按 CEX 拆分，可直接分发运营团队）**：
+  - [CEX OAuth 准入前置条件总览与横向对比](docs/onboarding/README.md)
+  - [Bybit 商务准入前置条件报告](docs/onboarding/bybit-oauth-requirements.md)
+  - [Binance 商务准入前置条件报告](docs/onboarding/binance-oauth-requirements.md)
+  - [OKX 商务准入前置条件报告](docs/onboarding/okx-oauth-requirements.md)
+  - [Bitget 商务准入前置条件报告](docs/onboarding/bitget-oauth-requirements.md)
+  - [Gate 商务准入前置条件报告](docs/onboarding/gate-oauth-requirements.md)
 - CEX 专项：
   - [Bybit 专项](docs/exchanges/bybit.md)：正式 OpenAPI OAuth、Broker 准入、AI 路线区别和存量账户适配。
   - [Binance 专项](docs/exchanges/binance.md)：OMS Toolkit、Fast API、OAuth 和登录权限的区别。

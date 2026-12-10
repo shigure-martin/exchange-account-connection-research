@@ -1,5 +1,5 @@
 {
-  "review_date": "2026-12-09",
+  "review_date": "2026-12-10",
   "timezone": "Asia/Shanghai",
   "entries": [
     {
@@ -81,6 +81,26 @@
       "url": "https://www.asterdex.com/en/api-wallet",
       "observed_status": 200,
       "limitation": "Reader rendering triggered a restricted-jurisdiction banner ('You're accessing ASTER from a restricted jurisdiction. Only withdrawals are available.'). Technical V3 specifications were retrieved directly from pinned official GitHub repositories (sources A1-A3, A5)."
+    },
+    {
+      "url": "https://www.bybit.com/en/help-center/article/FAQ-Bybit-API-Brokers-Program",
+      "observed_status": 200,
+      "limitation": "Guessed slug returned an unsupported placeholder page; excluded as evidence. Actual live article was verified at https://www.bybit.com/en/help-center/article/FAQ-API-Brokers-Program (source B10)."
+    },
+    {
+      "url": "https://www.okx.com/help/section/institutional-onboarding",
+      "observed_status": 401,
+      "limitation": "Reader request returned HTTP 401 Unauthorized; excluded as evidence. OKX onboarding and broker rules use verified sources O1-O7 instead."
+    },
+    {
+      "url": "https://www.bitget.com/support/articles/32470729792667",
+      "observed_status": 200,
+      "limitation": "Candidate Bitget support IDs (32470729792667, 8617565860761, 4363294326169) rendered 'Page not found'; excluded as evidence. Bitget onboarding assessment uses verified direct markdown and live support sources BG1-BG5."
+    },
+    {
+      "url": "https://www.gate.com/help/guide/kyc-security/27339/how-to-complete-corporate-identity-verification-on-gate-web",
+      "observed_status": 200,
+      "limitation": "Candidate article ID resolved to an unrelated historical promo page; excluded as evidence. Gate onboarding assessment relies strictly on verified sources G1-G5 and marks KYB checklist details as subject to Gate enterprise verification portal / BD confirmation."
     }
   ],
   "validation_not_performed": [
