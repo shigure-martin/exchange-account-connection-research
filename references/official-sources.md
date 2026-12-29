@@ -1,6 +1,6 @@
 # 官方资料与证据索引
 
-核查日期：2026 年 12 月 10 日（Bybit、Binance、Hyperliquid 与安全标准技术资料核查于 2026-12-08；OKX、Bitget、Gate、Lighter、Aster 技术资料核查于 2026-12-09；五家 CEX 商务准入与 KYB 资料补充核查于 2026-12-10）。编号与各报告中的引用一一对应。每条只摘录支持结论的必要短句；未转载全文。完整来源 URL、实际获取 URL、证据类型、获取时间及响应 SHA-256 分别见 [来源目录](source-catalog.json) 和 [抓取清单](retrieval-manifest.json)。
+核查日期：2026 年 12 月 28 日（Bybit、Binance、Hyperliquid 与安全标准技术资料初核于 2026-12-08；OKX、Bitget、Gate、Lighter、Aster 技术资料初核于 2026-12-09；五家 CEX 商务准入与 KYB 资料初核于 2026-12-10；五家 CEX 商务准入、Bitget 2026 年 12 月变更日志与三家 DEX 技术文档全量复核于 2026-12-28）。编号与各报告中的引用一一对应。每条只摘录支持结论的必要短句；未转载全文。完整来源 URL、实际获取 URL、证据类型、获取时间及响应 SHA-256 分别见 [来源目录](source-catalog.json) 和 [抓取清单](retrieval-manifest.json)。
 
 ## 如何理解证据
 
@@ -209,7 +209,7 @@
 
 读取方式：第三方文本渲染，初次表格缺行；最终抓取清单对应的正文已经包含 scope 行。
 
-必要短摘录：`create:apikey — Create apiKey`，`user:status — Get user status info`。
+必要短摘录：`create:apikey — Create apiKey`，`user:status — Get user status info`，`account:status — Get user account status`，`user:openId — Get user's openId`。
 
 支持：公开存在上述 scope 名称，可据此向官方申请能力。**不支持**：我方已获批准、任意 OAuth 应用默认具有这些权限，或普通 Login token 可直接执行所有交易。
 
@@ -264,7 +264,7 @@
 
 **Info endpoint** — [官方文档](https://hyperliquid.gitbook.io/hyperliquid-docs/for-developers/api/info-endpoint)
 
-读取方式：官方 GitBook Markdown 直读。支持：以用户地址查询挂单、成交、账户相关信息，以及 builder fee 查询。公开读取并不等同于隐私数据不可关联。
+读取方式：官方 GitBook Markdown 直读（2026-12-28 复核更新）。支持：以用户地址查询挂单、成交、账户相关信息、builder fee 查询，以及新增的 `userAuthState`（当前文档示例仅返回后量子签名公钥 `slhPubKey`，并非 EVM agent 列表）。公开读取并不等同于隐私数据不可关联。
 
 ### H4
 
@@ -446,6 +446,17 @@
 
 支持：明确 Bitget Agent Hub（`https://agent.bitget.com/mcp`）绑定独立隔离的 Agentic 子账户且每笔交易需人工确认，不可替代对用户既有主账户的 SaaS 仓位管理。
 
+### BG6
+
+**Bitget UTA API Changelog — December 2026** — [官方文档](https://www.bitget.com/docs/uta/changelog/2026-12) · [直读 Markdown](https://www.bitget.com/docs/uta/changelog/2026-12.md)
+
+读取方式：官方 Markdown 直读（2026-12-28 复核抓取）。
+
+必要引文：
+> [December 21, 2026] Increased the IP whitelist limit per API Key: The maximum number of IP addresses you can bind to each API Key has increased from 30 to 60.
+
+支持：Bitget 已于 2026-12-21 将单个 API Key 可绑定的 IP 白名单上限从 30 提升至 60。**不支持**：自动推定 Fast API 自助后台配置页（[BG2] 仍标注每回调最多 30 个 IP）已同步放宽上限，该差异须向 BD 确认。
+
 ## Gate
 
 ### G1
@@ -501,13 +512,15 @@
 
 **Lighter API keys** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/api-keys) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/api-keys.md)
 
-读取方式：官方 GitBook Markdown 直读。
+读取方式：官方 GitBook Markdown 直读（2026-12-28 复核更新）。
 
 必要引文：
+> Lighter Core and Robinhood Chain will deprecate ECgFp5 Schnorr API keys on **January 15, 2027**.
+> An integration can revoke its own API key without an L1 wallet signature, for example when a user disconnects a trading app. ... Set `PubKey` to the value above and `RevokePubKeyWithoutL1Signature` to `1` (`"L2TxAttributes": {"9": 1}`) **before signing**.
 > Secure withdrawals only need the API key because they can only go back to the L1 address that created the account.
 > The account's L1 wallet signs every change through setApiKeyRestrictions, so someone who holds only the API private key cannot loosen the limits.
 
-支持：API Key 槽位（0–3 保留，4–254 可用，255 查全部）、无限制 Key 可发退回原 L1 的 Secure Withdrawal、L1 签名 `setApiKeyRestrictions`（≤16 市场、≤16 单 IP、≤180 天有效期，启用市场白名单即协议层禁提现/转账报 `71003`）、auth token（最长 8h）、只读 token（5m–10y，创建耗 10,000 weight）与合约钱包限制。
+支持：API Key 槽位（Lighter Core 用 4–254，Robinhood Chain 另保留 157，255 查全部）、双网 2027-01-15 统一弃用 Schnorr、无须 L1 签名的自撤销完整规范（`L2TxAttributes: {"9": 1}`，注 `lighter-sdk` 1.3.3 与 `lighter-go` v1.0.16 WASM 暂未暴露 attribute `9`，须用 `lighter-go` v1.0.17 或按协议签名）、无限制 Key 可发退回原 L1 的 Secure Withdrawal、L1 签名 `setApiKeyRestrictions`（≤16 市场、≤16 单 IP、≤180 天有效期，启用市场白名单即协议层禁提现/转账报 `71003`，主网已支持 Safe 等合约钱包通过 ERC-1271 签署限制且过去时间窗放宽至 24 小时）、auth token（最长 8h）与只读 token（5m–10y，创建耗 10,000 weight）。
 
 ### L2
 
@@ -525,13 +538,13 @@
 
 **Lighter ECDSA API keys** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys.md)
 
-读取方式：官方 GitBook Markdown 直读。
+读取方式：官方 GitBook Markdown 直读（2026-12-28 复核更新）。
 
 必要引文：
-> On Lighter Core, ECgFp5 Schnorr keys will be deprecated after a transition period in which both types work.
-> Register the public key `0x02` followed by 32 zero bytes at that index. ... Revoking doesn't need the L1 wallet signature.
+> ECDSA API keys are available on Lighter Core and Robinhood Chain. **Both networks will deprecate ECgFp5 Schnorr API keys on January 15, 2027.**
+> To revoke an ECDSA key with its own signature, use the L2 transaction `ChangeECDSAPubKey` (type `54`) at the same index. Set `PubKey` to `0x02` followed by 32 zero bytes and `RevokePubKeyWithoutL1Signature` (attribute `9`) to `1`.
 
-支持：secp256k1 ECDSA（`key_type: 1`、33 字节压缩公钥、64 字节无 `v` 签名）、Lighter Core 上 Schnorr 废弃提醒与 Robinhood Chain 差异、L2 `ChangeECDSAPubKey`（tx 54）及无需 L1 签名的自吊销机制（旧 Key 立即报 `21108`）。
+支持：secp256k1 ECDSA（`key_type: 1`、33 字节压缩公钥、64 字节无 `v` 签名）、双网统一 2027-01-15 弃用 Schnorr、双网地址派生前缀区分（Core `chain_id=304` 用 `LIGHTER_L2_ECDSA_V1`，Robinhood Chain `chain_id=466324` 用 `LIGHTER_RH_ECDSA_V1`，两网测试网均为 `300`）、SDK 版本要求（`lighter-sdk` 1.3.3 / `lighter-go` v1.0.17，后者已将 `wasm` 替换为 `web-wasm`）、L2 `ChangeECDSAPubKey`（tx 54）及带 attribute `9` 的自吊销机制（旧 Key 立即报 `21108`）。
 
 ### L4
 
@@ -548,12 +561,13 @@
 
 **Lighter Partner Attribution** — [官方文档](https://docs.lighter.xyz/developers/integration-guides/partner-attribution) · [直读 Markdown](https://docs.lighter.xyz/developers/integration-guides/partner-attribution.md)
 
-读取方式：官方 GitBook Markdown 直读。
+读取方式：官方 GitBook Markdown 直读（2026-12-28 复核更新）。
 
 必要引文：
 > The program is permissionless, allowing any account index to be used to collect fees, including subaccounts.
+> For accounts on an integrator-bound tier, every order (`CreateOrder`, `CreateGroupedOrders`, and `ModifyOrder`, reduce-only included) must include that tier's `IntegratorAccountIndex` ... Otherwise `sendTx` and `sendTxBatch` reject the order with `62012`.
 
-支持：`ApproveIntegrator` 无审批归因、每客户最多 4 个 Partner、非零费率要求 Plus/Premium 档位 + L1 签名、全 0 费率 L2 撤回机制。
+支持：`ApproveIntegrator` 无审批归因、每客户最多 4 个 Partner、非零费率要求 Plus/Advanced 档位 + L1 签名、全 0 费率 L2 撤回机制，以及 Lighter 主网 Integrator-bound account tier 下单必带归因参数的 `62012` 强校验规则。
 
 ### L6
 

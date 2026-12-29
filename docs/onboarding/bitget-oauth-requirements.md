@@ -1,7 +1,7 @@
 # Bitget OAuth Broker FastAPI 接入前置条件调研与商务评估报告
 
-> **适用对象**：运营 / 商务合作（BD）团队  
-> **核查日期**：2026 年 12 月 10 日（来源索引见 [官方来源索引](../../references/official-sources.md)）  
+> **适用对象**：运营 / 商务合作（BD）团队（附技术前置核对项）  
+> **核查日期**：2026 年 12 月 28 日（2026-12-28 复核官方 FastAPI/Broker 文档无破坏性变更，并补录 2026-12-21 API Key IP 上限扩容动态；来源索引见 [官方来源索引](../../references/official-sources.md)）  
 > **适用范围**：基于 Bitget 公开官方资料整理，用于商务准入前置评估与申请材料筹备，不代表已获 Bitget 批准或构成官方审批承诺。
 
 ---
@@ -41,7 +41,7 @@
 
 | 条件项 | 证据等级 | 官方要求与运营评估要点 |
 | --- | --- | --- |
-| **Fast API 后台 6 项必填配置** | 官方已公开 | 获准进入 Broker Portal 的 **Fast API Configuration Management** 后，须一次性准备齐以下 6 项：[BG1]、[BG2]<br>1. **`name`**：平台名称（**生效后不可自助改**）<br>2. **`contact`**：联系邮箱或电话（**生效后不可自助改**）<br>3. **`logo`**：**PNG 格式，严格 64 × 64 像素**（**生效后不可自助改**）<br>4. **`ip`**：服务器公网 IP 白名单（**每回调最多 30 个 IP**；生效后可 2FA 自助修改）<br>5. **`callbackUrl`**：服务端接收凭证回调地址（生效后可 2FA 自助修改）<br>6. **`rsaPublicKey`**：**RSA PKCS8、2048-bit 公钥**（**首次获批后不可修改**） |
+| **Fast API 后台 6 项必填配置** | 官方已公开 | 获准进入 Broker Portal 的 **Fast API Configuration Management** 后，须一次性准备齐以下 6 项：[BG1]、[BG2]<br>1. **`name`**：平台名称（**生效后不可自助改**）<br>2. **`contact`**：联系邮箱或电话（**生效后不可自助改**）<br>3. **`logo`**：**PNG 格式，严格 64 × 64 像素**（**生效后不可自助改**）<br>4. **`ip`**：服务器公网 IP 白名单（Fast API 自助管理公告 [BG2] 标注**每回调最多 30 个 IP**；生效后可 2FA 自助修改；另注：2026-12-21 官方 Changelog [BG6] 已将普通 API Key IP 上限提升至 60，Fast API 后台是否同步放宽须向 BD 确认）<br>5. **`callbackUrl`**：服务端接收凭证回调地址（生效后可 2FA 自助修改）<br>6. **`rsaPublicKey`**：**RSA PKCS8、2048-bit 公钥**（**首次获批后不可修改**） |
 | **自动生成 `clientId`** | 官方已公开 | 首次提交经 Bitget 审核变为 `Effective` 后，系统自动生成平台唯一 **`clientId`**（无需手工申请填写）。[BG1]、[BG2] |
 | **`Channel API Code` 开通** | 官方已公开 | 登录 `https://newaffiliates.bitget.com/login` → `Manage Brokers` → `Broker overview` 复制 `Channel API Code`；若页面未显示，须联系 BD 在后台手动开启。[BG4] |
 
@@ -50,7 +50,7 @@
 | 条件项 | 证据等级 | 官方要求与运营评估要点 |
 | --- | --- | --- |
 | **生产级 2048-bit RSA PKCS8 密钥对** | 官方已公开 | 必须在正式提交前由安全/研发团队在隔离 KMS/Vault 中生成 2048-bit RSA PKCS8 密钥对：**公钥提交给 Bitget，私钥永久留在服务端**（用于 `SHA256withRSA` 签名跳转请求与解密回调中的用户 `apiKey`/`passphrase`/`secret`）。因为**公钥获批后不可自助更改**，严禁拿研发本机临时密钥提审！[BG1]、[BG2] |
-| **固定出口 IP（≤30 个/回调）且支持动态同步** | 官方已公开 | 每个回调地址最多绑定 **30 个 IP**；官方 FAQ 明确：**自动创建的 API Key 自动绑定白名单 IP，且后台自助更新 IP 白名单后，存量已创建用户 Key 会自动同步更新**——运维成本在五家 CEX 中最低。[BG1]、[BG2] |
+| **固定出口 IP（≤30 个/回调，最新扩容须核实）且支持动态同步** | 官方已公开 | Fast API 自助配置公告规定每个回调地址最多绑定 **30 个 IP** [BG2]；同时官方 2026-12-21 变更日志宣布单个 API Key 可绑定的 IP 白名单上限已从 30 提升至 **60** [BG6]（Fast API 回调配置页是否同步放宽至 60 须首轮向 BD 确认，前期建议先按 ≤30 个规划）。官方 FAQ 明确：**自动创建的 API Key 自动绑定白名单 IP，且后台自助更新 IP 白名单后，存量已创建用户 Key 会自动同步更新**——运维成本在五家 CEX 中最低。[BG1]、[BG2] |
 | **默认禁提现与 P2P** | 官方已公开 | 官方 FAQ 明确承诺：**FastAPI 创建的 API Key 具备读写权限，排除提现（withdrawal）与 P2P 权限**。[BG1] |
 | **同时兼容 UTA 与 Classic 账户** | 官方已公开 | Bitget 正从 Classic（V2）全面转向 UTA（V3），技术侧须通过调用 UTA `Get Account Info` 探测 `40084` 错误码区分用户账户模式。[BG4] |
 
@@ -85,7 +85,7 @@
 2. **`userId` 白名单资格**：我方能否加入回调返回明文 `userId` 的白名单（避免仅凭加密 `openId` 难以与用户对账）？
 3. **RSA 紧急轮换机制与加密细节**：若极端情况下平台 2048-bit RSA 私钥需轮换，通过人工支持更换不可自助修改的 `rsaPublicKey` 的正式流程和 SLA 是什么？回调加解密使用的精确 RSA Padding 模式是什么？
 4. **只读模式与撤权接口**：FastAPI 是否支持仅申请只读权限？单用户重复走 FastAPI 授权是覆盖旧 Key 还是新建 Key？是否存在服务端主动吊销用户 Fast API Key 的接口？
-5. **账户与品类边界**：FastAPI 创建的 Key 是否支持普通子账户？是否默认排除非加密品类（如 rToken 股票代币、CFD）或可按需控制？
+5. **账户、品类与 IP 上限边界**：FastAPI 创建的 Key 是否支持普通子账户？是否默认排除非加密品类（如 rToken 股票代币、CFD）或可按需控制？另外 2026-12-21 普通 API Key 的 IP 白名单上限已扩至 60，Fast API 回调配置后台的 30 IP 上限是否同步放宽至 60？[BG6]
 
 ---
 
@@ -99,3 +99,4 @@
 [BG3]: ../../references/official-sources.md#bg3
 [BG4]: ../../references/official-sources.md#bg4
 [BG5]: ../../references/official-sources.md#bg5
+[BG6]: ../../references/official-sources.md#bg6

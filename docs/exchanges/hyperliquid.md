@@ -1,6 +1,6 @@
 # Hyperliquid 代理钱包授权专项
 
-核查日期：2026 年 12 月 8 日。来源编号对应 [官方来源索引](../../references/official-sources.md)。
+核查日期：2026 年 12 月 28 日（初核 2026-12-08，2026-12-28 复核核心协议与 Python SDK 无变更，补充核实 Info endpoint 新增 `userAuthState` 语义）。来源编号对应 [官方来源索引](../../references/official-sources.md)。
 
 ## 适用于本项目的结论
 
@@ -58,7 +58,7 @@ sequenceDiagram
 
 官方列出 agent 与 nonce 状态可能被清理的情况：同名或 unnamed 替换、到期、注册账户不再有资金。旧 nonce 集被清理后，复用旧 agent 地址可能让已签操作再次可重放，因此官方强烈建议不要复用 agent 地址。[H1]
 
-产品断开流程：先冻结执行器与签名 → 按用户选择处理挂单 → 用户通过官方管理界面或经确认支持的主钱包签名方式撤销/替换授权 → 核对撤权结果 → 删除我方密文。不要凭空设计一个未公开的 `revokeAgent` REST endpoint。
+产品断开流程：先冻结执行器与签名 → 按用户选择处理挂单 → 用户通过官方管理界面或经确认支持的主钱包签名方式撤销/替换授权 → 核对撤权结果 → 删除我方密文。不要凭空设计一个未公开的 `revokeAgent` REST endpoint。（另注：2026-12-28 复核见 `POST /info` 新增 `{"type": "userAuthState", "user": "0x..."}`，但其当前文档响应仅返回后量子签名公钥 `slhPubKey` 而非 EVM agent 列表，agent 授权与撤权状态仍须通过实测核对。）[H1]、[H3]
 
 仅删除本地私钥不等于 Hyperliquid 上的 agent 授权已撤销；仅撤销 agent 也不保证现有挂单和仓位自动消失。
 

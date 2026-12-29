@@ -1,6 +1,6 @@
 # Aster 代理钱包授权专项
 
-核查日期：2026 年 12 月 9 日。来源编号对应 [官方来源索引](../../references/official-sources.md)。
+核查日期：2026 年 12 月 28 日（初核 2026-12-09，2026-12-28 复核 `asterdex/api-docs` 与 `aster-skills-hub` 确认 V3 Agent 授权链路无破坏性变更）。来源编号对应 [官方来源索引](../../references/official-sources.md)。
 
 ## 适用于本项目的结论
 

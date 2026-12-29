@@ -312,6 +312,14 @@
     "review_note": "Direct official markdown documenting Bitget Agenthub (https://agent.bitget.com/mcp) and isolated Agentic sub-accounts; not a substitute for third-party SaaS management of existing main accounts."
   },
   {
+    "id": "BG6",
+    "title": "Bitget UTA API Changelog — December 2026",
+    "url": "https://www.bitget.com/docs/uta/changelog/2026-12",
+    "retrieval_url": "https://www.bitget.com/docs/uta/changelog/2026-12.md",
+    "evidence_class": "official_documentation_direct",
+    "review_note": "Direct official markdown confirming Dec 21, 2026 increase of per-API-Key IP whitelist limit from 30 to 60; Fast API self-service announcement (BG2) still lists 30 IPs per callback and requires BD confirmation."
+  },
+  {
     "id": "G1",
     "title": "Gate Broker Program",
     "url": "https://www.gate.com/broker",
@@ -357,7 +365,7 @@
     "url": "https://docs.lighter.xyz/developers/integration-guides/api-keys",
     "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/api-keys.md",
     "evidence_class": "official_documentation_direct",
-    "review_note": "Direct official markdown covering API key slots 0-254 (0-3 reserved), permissions (including secure withdrawals back to creator L1), auth tokens (max 8h), read-only tokens (5m-10y, 10000 weight), maker-only keys, and L1-signed setApiKeyRestrictions."
+    "review_note": "Refreshed 2026-12-28: covers Jan 15, 2027 Schnorr deprecation on both Lighter Core and Robinhood Chain, API key self-revocation (L2TxAttributes {9:1} and SDK gap in lighter-sdk 1.3.3), Safe/ERC-1271 restrictions on mainnet, auth tokens (max 8h), read-only tokens, and L1-signed setApiKeyRestrictions."
   },
   {
     "id": "L2",
@@ -365,7 +373,7 @@
     "url": "https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically",
     "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/create-accounts-programmatically.md",
     "evidence_class": "official_documentation_direct",
-    "review_note": "Direct official markdown detailing single-wallet-signature onboarding via ChangeECDSAPubKey, deposit-triggered account creation, sub-account separate API keys, and server KMS storage guidance."
+    "review_note": "Refreshed 2026-12-28: single-wallet-signature onboarding via ChangeECDSAPubKey, dual-network ECDSA address prefix (LIGHTER_L2_ECDSA_V1 / LIGHTER_RH_ECDSA_V1), deposit-triggered account creation, sub-account separate API keys, and server KMS storage guidance."
   },
   {
     "id": "L3",
@@ -373,7 +381,7 @@
     "url": "https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys",
     "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/ecdsa-api-keys.md",
     "evidence_class": "official_documentation_direct",
-    "review_note": "Direct official markdown covering secp256k1 ECDSA key_type 1, ECgFp5 Schnorr deprecation on Lighter Core, L2 ChangeECDSAPubKey (tx 54), on-chain multisig registration, and L1-free revocation via 0x02+32-zero-byte pubkey."
+    "review_note": "Refreshed 2026-12-28: secp256k1 ECDSA key_type 1 on both Lighter Core (chainId 304) and Robinhood Chain (chainId 466324), Jan 15, 2027 Schnorr deprecation cutoff, lighter-sdk 1.3.3 / lighter-go v1.0.17 (web-wasm), and self-revocation via 0x02+32-zero-byte pubkey with L2TxAttributes {9:1}."
   },
   {
     "id": "L4",
@@ -381,7 +389,7 @@
     "url": "https://docs.lighter.xyz/developers/getting-started/core-concepts",
     "retrieval_url": "https://docs.lighter.xyz/developers/getting-started/core-concepts.md",
     "evidence_class": "official_documentation_direct",
-    "review_note": "Direct official markdown covering L1 address, master vs sub-account index numbering, per-key nonce streams, speed bumps, and workload separation across API key indexes."
+    "review_note": "Refreshed 2026-12-28: L1 address, master vs sub-account index numbering, per-key nonce streams and SkipNonce behavior, Advanced tier rename, speed bumps, and workload separation across API key indexes."
   },
   {
     "id": "L5",
@@ -389,7 +397,7 @@
     "url": "https://docs.lighter.xyz/developers/integration-guides/partner-attribution",
     "retrieval_url": "https://docs.lighter.xyz/developers/integration-guides/partner-attribution.md",
     "evidence_class": "official_documentation_direct",
-    "review_note": "Direct official markdown covering permissionless ApproveIntegrator (max 4 partners/client), Plus/Premium requirement for non-zero fees, L1 vs L2 signing rules, and zero-fee revocation."
+    "review_note": "Refreshed 2026-12-28: permissionless ApproveIntegrator (max 4 partners/client), Plus/Advanced requirement for non-zero fees, mainnet Integrator-bound account tiers (error 62012), L1 vs L2 signing rules, and zero-fee revocation."
   },
   {
     "id": "L6",

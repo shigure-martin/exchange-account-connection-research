@@ -1,7 +1,7 @@
 # Binance OAuth / Fast API 接入前置条件调研与商务评估报告
 
-> **适用对象**：运营 / 商务合作（BD）团队  
-> **核查日期**：2026 年 12 月 10 日（来源索引见 [官方来源索引](../../references/official-sources.md)）  
+> **适用对象**：运营 / 商务合作（BD）团队（附技术与安全审计前置核对项）  
+> **核查日期**：2026 年 12 月 28 日（原文快照基线 2026-12-10；2026-12-28 官网抓取受 WAF 限制未能自动重抓，公开渠道未见破坏性调整；来源索引见 [官方来源索引](../../references/official-sources.md)）  
 > **适用范围**：基于 Binance 公开官方资料整理，用于商务准入前置评估与申请材料筹备，不代表已获 Binance 批准或构成官方审批承诺。
 
 ---
@@ -10,7 +10,7 @@
 
 | 评估维度 | 结论摘要 |
 | --- | --- |
-| **目标申请路径** | **Binance OMS Toolkit（原 Binance Link / Link and Trade）** + **Fast API（OAuth 2.0 自动创建用户 API Key，核心 scope `create:apikey` / `user:status`）** [N3]、[N4]、[N5]、[N6] |
+| **目标申请路径** | **Binance OMS Toolkit（原 Binance Link / Link and Trade）** + **Fast API（OAuth 2.0 自动创建用户 API Key，核心 scope 包括 `create:apikey`、`user:status`、`account:status`、`user:openId`）** [N3]、[N4]、[N5]、[N6] |
 | **不要误选的路径** | 不要只申请普通 Binance Login（仅面向紧密生态伙伴且不含交易发 Key 权限）；不要把 Exchange Broker 托管子账户与管理用户既有主账户混淆 [N1]、[N2] |
 | **公开透明度与准入体感** | **门槛最高、审核最严**。明确要求**“紧密生态伙伴”资格 + 双重 KYB（Entity KYB + OAuth Security KYB 安全审计）**，公开 FAQ 写明“**安全审计不通过则无法使用 Fast API**” [N1]、[N6] |
 | **官方申请入口与联络** | 机构入口：[Binance OMS Toolkit](https://www.binance.com/en/oms-toolkit)（原 `binance.com/en/link` 已重定向至此） · Fast API 激活邮箱：`link@binance.com` · Telegram：`@BinanceBrokerTeam` / `@BinanceBrokerNews` · 开发者后台：`https://developers.binance.com/en/oauth-management` [N2]、[N3]、[N6]、[N7] |
@@ -51,7 +51,7 @@
 | --- | --- | --- |
 | **强制限制 IP（最多 30 个）** | 官方已公开 | Fast API 文档明确红线：**`If you want to enable any Trade permission (including Spot, Margin or Futures), you must restrict the IP access.`** 接口支持最多 **30 个可信 IP**（含 Trusted Third Party IP 模式）。无固定出口 IP 无法开通交易权限。[N4] |
 | **RSA 响应加密公钥（及可选非对称交易 Key）** | 官方已公开 | 调用 `POST /v1/api-key/create` 时须提供 **`publicKey`**（RSA 公钥，用于加密返回的 `apiKey`/`secretKey`，私钥由我方隔离保管）；接口还支持 `apiKeyPublicKey`（Ed25519 或 RSA 非对称交易 Key 公钥），具体填充与启用规则须与技术对接确认。[N4] |
-| **明确申请 OAuth Scopes** | 官方已公开 | 审核通过后须单独申请所需 OAuth scopes，公开列表中与 Fast API 直接相关的包括 **`create:apikey`**（创建 API Key）与 **`user:status`**（查询用户状态，如 `isExistFutureAccount`）。[N4]、[N5]、[N6] |
+| **明确申请 OAuth Scopes** | 官方已公开 | 审核通过后须单独申请所需 OAuth scopes，公开列表 [N5] 中与 Fast API 及账号识别直接相关的包括：**`create:apikey`**（创建 API Key）、**`user:status`**（查询用户状态，如 `isExistFutureAccount`）、**`account:status`**（查询账户状态）与 **`user:openId`**（获取用户 openId）。若涉及保证金/期权等细分权限 scope，须以机构团队交付文档为准。[N4]、[N5]、[N6] |
 | **下单标识（Link ID）** | 官方已公开 | 如同时参与 Link/OMS 归因，订单 `newClientOrderId` 须以 `x-<LinkID>` 开头（总长度 < 36 字符），具体现行 OMS 标识规则以机构团队交付文档为准。[N7] |
 
 ### 5. 重大业务限制（运营与产品必须提前评估）
@@ -69,7 +69,7 @@
    - 在 [Binance OMS Toolkit](https://www.binance.com/en/oms-toolkit) 提交机构申请表单；
    - 同步发邮件至 **`link@binance.com`**（并可联系官方 Telegram `@BinanceBrokerTeam`），明确说明我方为非托管仓位管理技术提供方，申请 **OMS Toolkit + Fast API** 及对应 OAuth 权限。[N3]、[N6]、[N7]
 3. **步骤 3（通过双重 KYB 与安全审计）**：使用已认证企业账号登录 `https://developers.binance.com/en/`，完成 **Entity KYB** 与 **OAuth Security KYB（安全审计）**。[N6]
-4. **步骤 4（配置 OAuth 应用与申请 Scopes）**：两项审核全部通过后，创建 `Client ID`、上传 **60×60 Logo**、配置 `callback url`、登记 `thirdPartyName` 与可信出口 IP（≤30 个），查收邮件中的 `Client Secret`，并提交 `create:apikey`、`user:status` 等 scope 申请。[N4]、[N5]、[N6]
+4. **步骤 4（配置 OAuth 应用与申请 Scopes）**：两项审核全部通过后，创建 `Client ID`、上传 **60×60 Logo**、配置 `callback url`、登记 `thirdPartyName` 与可信出口 IP（≤30 个），查收邮件中的 `Client Secret`，并提交 `create:apikey`、`user:status`、`account:status`、`user:openId` 等 scope 申请。[N4]、[N5]、[N6]
 5. **步骤 5（技术联调与上线）**：完成 Fast API 创建 Key、RSA 密文解密、权限校验与撤权验证后上线。[N3]、[N4]
 
 ### 运营申请材料准备勾选清单

@@ -1,7 +1,7 @@
 # Gate API Broker / OAuth 接入前置条件调研与商务评估报告
 
-> **适用对象**：运营 / 商务合作（BD）团队  
-> **核查日期**：2026 年 12 月 10 日（来源索引见 [官方来源索引](../../references/official-sources.md)）  
+> **适用对象**：运营 / 商务合作（BD）团队（附技术前置核对项）  
+> **核查日期**：2026 年 12 月 28 日（2026-12-28 复核 API v4 截至 `v4.106.201` 与 Broker 页面仍未公开商户 OAuth/Fast Connect 规范；来源索引见 [官方来源索引](../../references/official-sources.md)）  
 > **适用范围**：基于 Gate 公开官方资料整理，用于商务准入前置评估与申请材料筹备，不代表已获 Gate 批准或构成官方审批承诺。
 
 ---
@@ -25,7 +25,7 @@
 | 条件项 | 证据等级 | 官方要求与运营评估要点 |
 | --- | --- | --- |
 | **企业主账号与企业身份认证（KYB）** | 公开规则 / 需向 BD 确认 | 成为机构 API Broker 须拥有已验证的企业主账号并配合完成企业身份认证（Enterprise Verification / KYB）与反洗钱审查。常规准备材料包括公司注册证书、授权书、公司股权结构图、UBO 证明（股东名册/存续证明等）以及董事、授权人与 UBO 身份证明——具体以 Gate 后台企业认证界面与 BD 清单为准。[G1] |
-| **区域主体与美国站隔离** | 官方已公开 | 本次访问 `https://www.gate.com/broker`（美区出口渲染）时，页面顶部直接弹出区域限制提示：`It seems that you're accessing our website from the US region. Please switch to the US site to access the products supported in your region.` [G1] 运营须向 BD 明确我方服务用户覆盖区域及主站/区域站合规要求。 |
+| **区域主体与美国站隔离** | 官方已公开 | Gate 明确区分全球站与美国站（美区访问 `gate.com/broker` 会触发强制切换提示：`It seems that you're accessing our website from the US region. Please switch to the US site to access the products supported in your region.`）[G1]。运营须向 BD 明确我方服务用户覆盖区域及主站/区域站合规要求。 |
 | **合规红线与反作弊要求** | 需商务确认 | 申请 Broker 合作通常伴随严格的 AML 监控与反刷量/反自成交条款，运营须在签约阶段确认合规审查周期与违规罚则。 |
 
 ### 2. 业务类型与商业门槛

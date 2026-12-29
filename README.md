@@ -2,7 +2,7 @@
 
 面向已有仓位管理产品，评估如何让用户不再亲自生成、复制和管理 API Key 与 Secret，覆盖 5 家中心化交易所（Bybit、Binance、OKX、Bitget、Gate）与 3 家去中心化交易所（Hyperliquid、Lighter、Aster）的官方机制、准入流程及凭证安全管理。
 
-调研基准日：**2026 年 12 月 10 日，Asia/Shanghai**（技术机制核查于 2026-12-08 至 2026-12-09；CEX 运营商务准入前置条件专项核查于 2026-12-10）。这是公开资料研究与架构建议，不是已获交易所准入或已完成实盘集成的声明。
+调研基准日：**2026 年 12 月 28 日，Asia/Shanghai**（初核于 2026-12-08 至 2026-12-10；五家 CEX 商务准入与三家 DEX 技术/可行性复核更新于 2026-12-28）。这是公开资料研究与架构建议，不是已获交易所准入或已完成实盘集成的声明。
 
 ## 核心结论
 
@@ -21,7 +21,7 @@
 | 交易所 | 推荐考察路线 | 需要特别注意 |
 | --- | --- | --- |
 | Hyperliquid | 钱包连接加 `approveAgent` 批准专用 API wallet | 不是 OAuth；用户主钱包不交给平台，agent 私钥仍是高风险交易凭证；Builder fee approval 是另外的授权 |
-| Lighter | 钱包连接 + `ChangeECDSAPubKey` 注册专用 secp256k1 ECDSA Key + `setApiKeyRestrictions` | 未加限制的 Key 可发起退回原 L1 的 Secure Withdrawal，须用 L1 签名下发市场/IP 白名单与到期时间锁死边界；撤权无需 L1 签名；旧 Schnorr Key 在 Lighter Core 将废弃 |
+| Lighter | 钱包连接 + `ChangeECDSAPubKey` 注册专用 secp256k1 ECDSA Key + `setApiKeyRestrictions` | 未加限制的 Key 可发起退回原 L1 的 Secure Withdrawal，须用 L1 签名下发市场/IP 白名单与到期时间锁死边界；支持 `L2TxAttributes: {"9": 1}` 自撤销（无需 L1 签名）；Core 与 Robinhood Chain 统一将于 **2027-01-15** 弃用旧 Schnorr Key |
 | Aster | 钱包连接 + 一次签名调用 `POST /fapi/v3/registerAndApproveAgent`（支持 EVM/Solana） | V1 已于 2026-03-25 停止新建 Key；须区分授权 `chainId=56` 与交易 `chainId=1666`；主钱包未充值报 `-5050`；交易权 Agent 仍可发起主/子账户内部划转；限流按 IP 计费（418 封禁） |
 
 **产品目标应是“用户无须处理交易密钥”，不是“服务端无需保存高风险凭证”。** 建议优先推进 3 家 DEX（Hyperliquid、Lighter、Aster）测试网验证（均公开免 BD 审批），同时并行启动 5 家 CEX 的商务准入（优先协议已完整公开的 Bybit、Bitget 及具备成熟 Fast API 的 OKX、Binance；Gate 先向 BD 核实私有 Fast Connect 资格）；现有仓位能否被授权账户覆盖，必须作为首要验收项。
@@ -29,8 +29,9 @@
 ## 阅读导航
 
 - [完整调研报告](docs/research-report.md)：8 家交易所横向比较、选型建议与迁移路径。
-- **运营商务准入评估（按 CEX 拆分，可直接分发运营团队）**：
-  - [CEX OAuth 准入前置条件总览与横向对比](docs/onboarding/README.md)
+- **跨职能评审与分发报告（`docs/onboarding/`，面向主管、产品、运营与技术）**：
+  - [CEX OAuth 准入前置条件总览与评审会主文档](docs/onboarding/README.md)
+  - [DEX 免 Key 代理授权开发可行性评估报告（Hyperliquid / Lighter / Aster）](docs/onboarding/dex-development-feasibility.md)
   - [Bybit 商务准入前置条件报告](docs/onboarding/bybit-oauth-requirements.md)
   - [Binance 商务准入前置条件报告](docs/onboarding/binance-oauth-requirements.md)
   - [OKX 商务准入前置条件报告](docs/onboarding/okx-oauth-requirements.md)
